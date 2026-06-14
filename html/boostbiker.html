@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Boostbiker_Store</title>
+
+
+<style>
+
+    * {
+
+        margin: 0;
+
+        padding: 0;
+
+        box-sizing: border-box;
+
+        font-family: 'Segoe UI', sans-serif;
+
+    }
+
+ 
+
+body {
+
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+                url('/images/Hintergrundseite.jpg'); /* <-- HIER dein Server-Bild */
+
+    background-size: cover;
+
+    background-position: center;
+
+    color: #fff;
+
+}
+ 
+
+    header {
+
+        text-align: center;
+
+        padding: 50px 20px;
+
+    }
+
+ 
+
+     header h1 {
+
+       font-family: 'Anton', sans-serif;
+         text-transform: uppercase;
+
+         letter-spacing: 20px;
+
+         font-size: 2rem;
+
+         color: #f3ba00;
+
+     }
+
+ 
+
+    header p {
+
+        color: #ccc;
+
+        margin-top: 10px;
+
+    }
+
+ 
+
+    .produkte {
+
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+        gap: 30px;
+
+        padding: 40px;
+
+    }
+
+ 
+
+    .produkt {
+
+        background: rgba(255,255,255,0.05);
+
+        border-radius: 15px;
+
+        overflow: hidden;
+
+        transition: 0.3s;
+
+        backdrop-filter: blur(10px);
+
+        box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+
+    }
+
+ 
+
+    .produkt:hover {
+
+        transform: translateY(-10px) scale(1.02);
+
+        box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+
+    }
+
+ 
+
+.produkt img {
+
+    width: 100%;
+
+    height: auto;
+    
+}
+
+ 
+
+    .produkt-content {
+
+        padding: 15px;
+
+        text-align: center;
+
+    }
+
+ 
+
+    .produkt h3 {
+
+        margin-bottom: 10px;
+
+    }
+
+ 
+
+    .produkt p {
+
+        font-size: 0.9rem;
+
+        color: #ccc;
+
+        margin-bottom: 15px;
+
+    }
+
+ 
+
+    .preis {
+
+        color: #ff7a18;
+
+        font-weight: bold;
+
+        margin-bottom: 15px;
+
+    }
+
+ 
+
+    .button {
+
+        display: inline-block;
+
+        padding: 10px 20px;
+
+        background: linear-gradient(45deg, #ff7a18, #ff3c00);
+
+        border-radius: 25px;
+
+        text-decoration: none;
+
+        color: white;
+
+        transition: 0.3s;
+
+    }
+
+ 
+
+    .button:hover {
+
+        background: linear-gradient(45deg, #ff3c00, #ff7a18);
+
+        transform: scale(1.05);
+
+    }
+
+ 
+
+    .kontakt {
+
+        text-align: center;
+
+        padding: 50px 20px;
+
+    }
+
+ 
+
+    .kontakt h2 {
+
+        margin-bottom: 20px;
+
+        color: #ffae00e1;
+
+    }
+
+ 
+
+    form {
+
+        max-width: 500px;
+
+        margin: auto;
+
+    }
+
+ 
+
+    input, textarea {
+
+        width: 100%;
+
+        padding: 12px;
+
+        margin: 10px 0;
+
+        border-radius: 10px;
+
+        border: none;
+
+        background: rgba(255,255,255,0.1);
+
+        color: white;
+
+    }
+
+ 
+
+    input::placeholder, textarea::placeholder {
+
+        color: #ccc;
+
+    }
+
+ 
+
+    button {
+
+        width: 100%;
+
+        padding: 12px;
+
+        border-radius: 25px;
+
+        border: none;
+
+        background: linear-gradient(45deg, #e48900b9, #fdfdfdd0);
+
+        color: white;
+
+        font-size: 1rem;
+
+        cursor: pointer;
+
+        transition: 0.3s;
+
+    }
+
+ 
+
+    button:hover {
+
+        transform: scale(1.05);
+
+    }
+
+ 
+
+    footer {
+
+        text-align: center;
+
+        padding: 20px;
+
+        font-size: 0.8rem;
+
+        color: #aaa;
+
+    }
+
+--zweiteseite butten
+/* Seite */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ⭐ Zentrierung */
+.button-wrapper {
+    display: flex;
+    justify-content: center;  /* horizontal mittig */
+    align-items: center;
+    width: 100%;
+    margin-top: 40px;
+}
+
+/* Button */
+.button-wrapper a {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #be7e1da6;
+    color: black;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 19px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+/* Hover */
+.button-wrapper a:hover {
+    background: #665e53ab;
+    transform: scale(1.05);
+}
+
+/* 📱 Mobile Anpassung */
+@media (max-width: 600px) {
+    .button-wrapper a {
+        width: 80%;
+    }
+}
+
+</style>
+
+<style>
+    /* Einheitliche Styles f�r Inputs, Textareas und Selects */
+    #kontaktForm input,
+    #kontaktForm textarea,
+    #kontaktForm select {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        font-family: inherit;
+        box-sizing: border-box;
+        background-color: transparent; /* Hintergrund transparent */
+        color: white; /* Schrift wei� */
+    }
+
+    /* Button Styling transparent mit wei�er Schrift */
+    #kontaktForm button {
+        background-color: transparent;  /* Transparent */
+        color: white;                   /* Schriftfarbe wei� */
+        padding: 12px 20px;
+        border: 1px solid white;        /* Wei�er Rahmen */
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        font-family: inherit;
+    }
+
+    /* Hover-Effekt */
+    #kontaktForm button:hover {
+        background-color: white;  /* Hintergrund beim Hover wei� */
+        color: #ffae00;           /* Schriftfarbe beim Hover gr�n */
+    }
+
+    /* Optional: gleiche H�he wie Textarea f�r Dropdowns */
+    #kontaktForm select {
+        height: 45px;
+        appearance: none; /* entfernt Standard-Pfeil (Browserabh�ngig) */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        color: white;      /* Schriftfarbe wei� */
+        background-color: transparent; /* Hintergrund transparent */
+    }
+</style> 
+
+</head>
+
+ 
+
+<body>
+
+ 
+
+<header>
+
+    <h1>Boostbiker</h1>
+
+    <p>Neuer Style:</p> 
+    </p>Für dich & deine Freunde</p>
+
+</header>
+
+ 
+
+
+<section class="produkte">
+
+ 
+
+    <div class="produkt">
+
+        <img src="images/ts.jpg" alt="Logo">
+
+        <div class="produkt-content">
+
+            <h3>Premium T-Shirt</h3>
+
+            <p>Bequem & stylisch für jeden Tag</p>
+
+Für heiße Tage und das für 19,99&euro;</a>
+
+        </div>
+
+    </div>
+
+ 
+
+    <div class="produkt">
+
+        <img src="images/pulli.jpg" alt="Logo">
+
+        <div class="produkt-content">
+
+            <h3>Premium Hoodie</h3>
+
+            <p>Perfekt für den Urbanen Look</p>
+
+Perfekt für dein Kombi und das für 29,99&euro;</a>
+
+        </div>
+
+    </div>
+
+ 
+
+    <div class="produkt">
+
+        <img src="images/aufkleber.png" alt="Logo">
+
+        <div class="produkt-content">
+
+            <h3>Boostbiker Car Aufkleber</h3>
+
+            <p>Modern geschnitten & hochwertig</p>
+
+Unterschiedliche Größe und das für 6,99&euro;</a>
+
+        </div>
+
+    </div>
+
+ 
+
+</section>
+
+<div class="button-wrapper">
+    <a href="boostbiker2.html"> -> Boostgalerie <- </a>
+</div>
+
+<div style="text-align: center;">
+    <a href="https://www.instagram.com/boostbiker26/"
+       target="_blank"
+       style="background:#e60fe649;color:rgb(243, 188, 5);padding:10px 20px;border-radius:35px;text-decoration:none;display:inline-block;">
+       Folge mir auf Instagram
+    </a>
+</div>
+
+<section class="infoFenster" style="padding: 40px; text-align:center;">
+    <h2>Informationen</h2>
+    <textarea id="infoBox" rows="5" style="
+        width: 80%;
+        max-width: 900px;
+        padding: 50px;
+        border-radius: 10px;
+        border: none;
+        background: rgba(255,255,255,0.1);
+        color: white;
+        font-size: 1rem;
+        resize: vertical;
+    " placeholder="Wir arbeiten aktuell mit Hochdruck an unserem neuen Online-Klamottenshop und setzen alles daran, euch so schnell wie möglich ein starkes Einkaufserlebnis zu bieten.
+
+Schon bald geht’s los – und wir freuen uns riesig darauf, euch bei unserem Start begrüßen zu dürfen und diesen besonderen Moment gemeinsam mit euch zu feiern!
+"></textarea>
+</section> 
+
+<section class="infoFenster" style="padding: 40px; text-align:center;">
+    <h2>Boostbikercrew</h2>
+
+    <textarea rows="5" style="
+        width: 80%;
+        max-width: 900px;
+        padding: 50px;
+        border-radius: 10px;
+        border: none;
+        background: rgba(255, 255, 255, 0.068);
+        color: rgba(255, 255, 255, 0.884);
+        font-size: 1rem;
+        resize: vertical;
+    ">
+Boostbiker ist mehr als nur eine Marke oder ein Name - wir sind ein Familienkreis aus Motorradfahrern und Freunden, die die gleiche Leidenschaft teilen.
+
+Bei uns stehen Respekt, Zusammenhalt und Loyalität an erster Stelle. Egal welches Motorrad du fährst oder woher du kommst - jeder ist willkommen, solange der gegenseitige Respekt stimmt.
+
+Die Motorradszene verbindet Menschen, und genau das möchten wir mit Boostbiker weitergeben. Gemeinsam fahren, lachen, Erfahrungen teilen und neue Leute kennenlernen gehört für uns einfach dazu.
+
+Wir sind jederzeit offen für Gespräche, neue Bekanntschaften und gemeinsame Treffen. Boostbiker steht für Community, Leidenschaft und einen starken Zusammenhalt auf und neben der Straße.
+
+Du willst auch so ein haben, dann meld dich einfach bei uns. 
+
+Wir freuen uns auf euch.
+    </textarea>
+</section>
+ 
+
+<section class="kontakt">
+    <h2>Kontakt</h2>
+
+    <form id="kontaktForm">
+
+        <input type="text" name="Name" placeholder="Dein vollständigen Name" required>
+
+        <input type="email" name="Email" placeholder="Deine E-Mail" required>
+
+        <select name="Produkt" required>
+            <option value="" disabled selected>Dein Produkt</option>
+            <option value="Hoodie">Hoodie</option>
+            <option value="T-Shirt">T-Shirt</option>
+            <option value="Aufkleber">Aufkleber</option>
+        </select>
+
+        <!-- LOGO AUSWAHL -->
+        <select name="Logo" required>
+            <option value="" disabled selected>Welches logo</option>
+            <option value="Logo 1 ">Logo 1 (Biker)</option>
+            <option value="Logo 2 ">Logo 2 (Helm)</option>
+            <option value="Logo 3 ">Logo 3 (Text)</option>
+        </select>
+
+        <select name="Groesse" required>
+            <option value="" disabled selected>Deine Größe</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+        </select>
+
+        <textarea name="Nachricht" rows="5" placeholder="Deine Anfrage... z.B Deine Name oder Instagram Name ( Aufpreis )" required></textarea>
+
+        <button type="submit">Bestellung senden</button>
+
+             Du bist dir bei einem Produkt nicht sicher oder hast Fragen? 
+             Schreib uns eine DM – wir beraten dich gerne!
+               📸 Instagram: Boostbiker26 
+</footer>
+
+    </form>
+</section>
+
+<!-- NOTIFY -->
+<div id="notify" class="notify"></div>
+
+<style>
+
+/* NOTIFY */
+
+.notify{
+    position: fixed;
+    top: 30px;
+    right: -450px;
+    background: rgba(20,20,20,0.95);
+    color: white;
+    padding: 18px 28px;
+    border-left: 5px solid #ffae00;
+    border-radius: 14px;
+    font-size: 15px;
+    box-shadow: 0 0 25px rgba(255,174,0,0.4);
+    transition: 0.5s ease;
+    z-index: 9999;
+    backdrop-filter: blur(10px);
+}
+
+.notify.show{
+    right: 30px;
+}
+
+.notify.error{
+    border-left: 5px solid #ff3b3b;
+    box-shadow: 0 0 25px rgba(255,59,59,0.4);
+}
+
+/* SELECT DROPDOWN */
+
+#kontaktForm select option{
+    background: #111;
+    color: white;
+}
+
+</style>
+
+<script>
+
+document.getElementById("kontaktForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const name = this.Name.value;
+    const email = this.Email.value;
+    const produkt = this.Produkt.value;
+    const logo = this.Logo.value;
+    const groesse = this.Groesse.value;
+    const nachricht = this.Nachricht.value;
+
+    const webhookURL = "https://discord.com/api/webhooks/1484691973607784621/_J8jFHJPgGb0I4K1DPRa1ItB_J7NcLlvXcj225vRqW8bMFekWerKIPgeufRDjLOrhy5w";
+
+    const data = {
+        content: `
+---------------------------------------------------------------------
+--------------------NEUE BOOSTBIKER BESTELLUNG-----------------
+---------------------------------------------------------------------
+
+Name:
+${name}
+
+E-Mail:
+${email}
+
+Produkt:
+${produkt}
+
+Logo:
+${logo}
+
+Größe:
+${groesse}
+
+Nachricht:
+${nachricht}
+
+---------------------------------------------------------------------
+`
+    };
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+
+    .then(() => {
+
+        let preis = 0;
+
+        if(produkt === "Hoodie"){
+            preis = 29.99;
+        }
+
+        if(produkt === "T-Shirt"){
+            preis = 19.99;
+        }
+
+        if(produkt === "Aufkleber"){
+            preis = 6.99;
+        }
+
+        // DEIN PAYPAL NAME HIER EINTRAGEN
+        const paypalLink =
+            `https://paypal.me/boostbiker/${preis}`;
+
+        window.location.href = paypalLink;
+
+    })
+
+    .catch((err) => {
+
+        const notify = document.getElementById("notify");
+
+        notify.innerHTML = "Fehler beim Senden!";
+        notify.classList.add("show", "error");
+
+        setTimeout(() => {
+            notify.classList.remove("show", "error");
+        }, 4500);
+
+        console.error(err);
+
+    });
+
+});
+
+</script>
+
+</footer>
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Glass Window</title>
+
+<style>
+
+/* Glass Box */
+.glass-box {
+    width:3 -100px;
+    padding: -100px;
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+
+    color: white;
+    text-align: center;
+}
+
+.glass-box h2 {
+    margin-top: 0;
+}
+
+</style>
+</head>
+
+<body>
+<div class="glass-box">
+    <p style="font-size:8px;">X 2026 Boostbiker X By HD - Alle Rechte vorbehalten X</p>
+    <p style="font-size:8px;">AGB-DSGVO-Zahlung-Versand-Kosten</p>
+    <p style="font-size:8px;">Datenschutzerklärung (DSGVO)</p>
+
+<p style="font-size:7px;">Wir erheben, speichern und verarbeiten personenbezogene Daten nur, soweit dies zur Abwicklung von Bestellungen notwendig ist (z. B. Name, Adresse, E-Mail).
+Die Daten werden nicht an Dritte weitergegeben, außer an Dienstleister wie Versand- oder Zahlungsanbieter.
+Sie haben jederzeit das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten.
+
+AGB (Allgemeine Geschäftsbedingungen)
+
+Mit der Bestellung akzeptiert der Kunde diese AGB.
+Alle Preise sind Endpreise.
+Lieferung erfolgt nach Zahlungseingang.
+Es gilt das gesetzliche Widerrufsrecht.
+Personalisierte oder individuell angefertigte Produkte sind von Umtausch, Rückgabe und Erstattung ausgeschlossen.
+
+**Rückgabe & Gewährleistung**
+Da unsere Artikel individuell bedruckt bzw. beschriftet werden, sind Rückgabe und Umtausch ausgeschlossen.
+Bei Mängeln oder Produktionsfehlern gelten die gesetzlichen Gewährleistungsrechte.
+
+(Zahlung)
+Wir akzeptieren Zahlungen via PayPal.
+
+(Versand & Lieferung)
+Der Versand erfolgt mit DHL, Hermes oder DPD.
+Die Lieferung erfolgt nach Zahlungseingang.
+Verpackung erfolgt sicher und passend zum Produkt.
+
+(Versandkosten)
+Die Versandkosten sind im Preis inbegriffen.
+
+( Artikel )
+Alle Artikel werden von uns bestellt und anschließend individuell veredelt bzw. bedruckt.
+</p>
+</div>
+
+</body>
+</html>
